@@ -1,0 +1,35 @@
+# Python (uv)
+# uv.lock and .python-version ARE versioned: they make installs reproducible.
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local secrets and environment overrides
+.env
+
+# dbt: build artifacts, installed packages and run logs are regenerated
+# by every `dbt` command. profiles.yml is NOT ignored here: with
+# dbt-duckdb it holds only a file path, no credentials.
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# DuckDB: the database is an output of ingestion, not a source.
+# It is rebuilt from the HN API, so it never goes into git.
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp/
+
+# macOS
+.DS_Store
+
+# Claude Code: settings.local.json is personal and per-machine.
+# .claude/settings.json, if created, IS versioned (shared project config).
+.claude/settings.local.json
