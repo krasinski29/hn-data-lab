@@ -20,6 +20,7 @@ Laboratório pessoal de dados sobre o Hacker News. O objetivo principal é **o A
   Consequências: (bullets)
   ```
 - Trabalhe na camada atual do brief. Não antecipe camadas futuras.
+- **Quando eu repetir uma tarefa pela segunda ou terceira vez, sugira transformá-la em skill** (`.claude/skills/`) ou em subagente (`.claude/agents/`). Faz parte do que quero aprender.
 
 ## Stack
 

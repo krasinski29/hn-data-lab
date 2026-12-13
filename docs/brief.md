@@ -26,9 +26,15 @@ Backfill histórico além disso fica fora do escopo por enquanto.
 |---|---|---|---|
 | 1 | Ingestão + staging | Desenvolvimento com agentes, ingestão incremental | Ver detalhamento abaixo |
 | 2 | Semantic layer | Metrics as code | Métricas-chave definidas como código e consultáveis (ex.: vagas por skill/mês, score médio por tema) |
-| 3 | Agente via MCP | Context engineering | Um assistente responde perguntas de negócio usando as métricas governadas |
+| 3 | Agente via MCP | Context engineering, construção de agentes | (a) Um assistente pronto responde perguntas de negócio usando as métricas governadas. (b) Servidor MCP próprio sobre os marts. (c) Agente mínimo próprio (API/Agent SDK) respondendo às mesmas perguntas |
 | 4 | Evals | Avaliação de IA | ~30 perguntas com resposta conhecida, rodando a cada mudança, com acurácia registrada |
 | 5 | LLM no pipeline | Extração estruturada, custo de tokens | Vagas extraídas em `{cargo, senioridade, remoto, skills[]}` com qualidade e custo medidos |
+
+## Trilha transversal: skills e subagentes
+
+Corre em paralelo a todas as camadas. **Regra: tarefa repetida duas ou três vezes vira skill.**
+
+Candidatas prováveis: `nova-adr`, `novo-modelo-dbt` (com testes e docs no padrão), `rodar-evals`. E um subagente revisor que confere se o código segue o `CLAUDE.md`.
 
 ## Camada 1 — detalhamento
 
