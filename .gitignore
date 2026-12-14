@@ -21,8 +21,12 @@ dbt_packages/
 logs/
 .user.yml
 
-# DuckDB: the database is an output of ingestion, not a source.
-# It is rebuilt from the HN API, so it never goes into git.
+# Raw data (Parquet, ADR-0001): never versioned. The repo is public and
+# raw keeps the text of items deleted after collection. It cannot be
+# re-fetched from the API, so it needs a backup outside git.
+/data/
+
+# DuckDB: holds only staging and marts, rebuilt from data/raw/ by dbt.
 *.duckdb
 *.duckdb.wal
 *.duckdb.tmp/

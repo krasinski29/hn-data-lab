@@ -51,8 +51,7 @@ flowchart TD
 ```
 
 **Decisões em aberto:**
-- **Concorrência no DuckDB:** um único processo escreve por vez, então a ingestão e o servidor MCP podem se bloquear (camada 3).
-- **Raw em tabelas DuckDB ou em Parquet:** decidir junto com a ADR-0001.
+- **Concorrência no DuckDB:** um único processo escreve por vez, então o dbt e o servidor MCP podem se bloquear (camada 3). A ingestão grava Parquet e não abre o banco ([ADR-0001](adr/0001-estrategia-de-ingestao.md)).
 - **Onde vive o enriquecimento com LLM** e como evitar reprocessar itens (incremental por item + versão do prompt) (camada 5).
 - **Qual semantic layer roda bem localmente**, sem depender de plataforma paga (camada 2).
 
@@ -65,7 +64,7 @@ Candidatas prováveis: `nova-adr`, `novo-modelo-dbt` (com testes e docs no padr�
 ## Camada 1 — detalhamento
 
 **Pronto quando:**
-- Itens brutos do HN gravados no DuckDB (schema `raw`).
+- Itens brutos do HN gravados em Parquet (`data/raw/`) e lidos pelo dbt como source ([ADR-0001](adr/0001-estrategia-de-ingestao.md)).
 - A ingestão é **idempotente** (rodar duas vezes não duplica) e **incremental** (só busca o que é novo ou mudou).
 - Modelos dbt de staging (`stg_hn__items`, separando stories e comments) com testes `unique` e `not_null` nas chaves, e freshness da source configurada.
 - README explicando como rodar do zero.
