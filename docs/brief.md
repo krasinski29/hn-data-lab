@@ -30,6 +30,32 @@ Backfill histórico além disso fica fora do escopo por enquanto.
 | 4 | Evals | Avaliação de IA | ~30 perguntas com resposta conhecida, rodando a cada mudança, com acurácia registrada |
 | 5 | LLM no pipeline | Extração estruturada, custo de tokens | Vagas extraídas em `{cargo, senioridade, remoto, skills[]}` com qualidade e custo medidos |
 
+## Arquitetura-alvo
+
+Norte, não especificação: cada decisão concreta vira ADR na camada em que aparecer.
+
+```mermaid
+flowchart TD
+    HN[Hacker News API] --> ING[Ingestão Python<br/>camada 1 · incremental]
+    ING --> DB[DuckDB + dbt<br/>raw → staging → marts]
+    DB <--> LLM[Enriquecimento LLM<br/>camada 5 · vagas]
+    DB --> SL[Semantic layer<br/>camada 2 · métricas]
+    SL --> MCP[Servidor MCP<br/>camada 3 · contexto]
+    MCP --> AG[Agente<br/>Claude ou agente próprio]
+    EV[Evals<br/>camada 4 · acurácia] --> AG
+
+    classDef dados fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    classDef ia fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    class ING,DB,SL dados
+    class LLM,MCP,AG,EV ia
+```
+
+**Decisões em aberto:**
+- **Concorrência no DuckDB:** um único processo escreve por vez, então a ingestão e o servidor MCP podem se bloquear (camada 3).
+- **Raw em tabelas DuckDB ou em Parquet:** decidir junto com a ADR-0001.
+- **Onde vive o enriquecimento com LLM** e como evitar reprocessar itens (incremental por item + versão do prompt) (camada 5).
+- **Qual semantic layer roda bem localmente**, sem depender de plataforma paga (camada 2).
+
 ## Trilha transversal: skills e subagentes
 
 Corre em paralelo a todas as camadas. **Regra: tarefa repetida duas ou três vezes vira skill.**
