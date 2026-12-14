@@ -38,6 +38,15 @@ Laboratório pessoal de dados sobre o Hacker News. O objetivo principal é **o A
 - Todo modelo de staging tem teste `unique` + `not_null` na chave.
 - Toda tabela/coluna relevante documentada no YAML do dbt. Isso vira contexto para agentes na camada 3.
 
+## Testes
+
+- **Teste antes da implementação.** Para cada issue, escreva primeiro o teste que prova o critério de aceite e mostre para eu revisar. Só depois implemente.
+- **Rode os testes antes de me devolver qualquer tarefa.** Se falhar, corrija. Nunca altere um teste só para fazê-lo passar sem me avisar.
+- **Python (pytest):** cubra a lógica de ingestão (parsing, cursor incremental) e, principalmente, a **idempotência** (rodar duas vezes não duplica). Use respostas da API gravadas em `tests/fixtures/`, sem acesso à rede.
+- **dbt:** `unique` + `not_null` nas chaves, `relationships` entre comentários e stories. Rode com `dbt build`.
+- **CI (GitHub Actions):** pytest + `dbt build` com dados de amostra a cada push.
+- **Fora de escopo:** meta de cobertura e testes end-to-end pesados.
+
 ## Fonte: Hacker News API
 
 - Base: `https://hacker-news.firebaseio.com/v0/`
