@@ -33,6 +33,8 @@ Laboratório pessoal de dados sobre o Hacker News. O objetivo principal é **o A
 
 - `uv sync`: cria o `.venv` e instala o projeto e as dependências de dev.
 - `uv run pytest`: roda os testes.
+- `uv run ruff check`: lint, com o conjunto padrão de regras do ruff. Com `--fix`, aplica as correções automáticas seguras.
+- `uv run ruff format`: formata o código, inclusive blocos Python em Markdown. Com `--check`, só confere, sem alterar arquivos.
 - `uv run hn-lab --help`: a CLI. Os comandos de ingestão entram aqui quando existirem.
 
 > Comandos de dbt: preencher aqui assim que existirem.
