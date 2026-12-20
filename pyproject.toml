@@ -19,4 +19,10 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "ruff>=0.17.8",
 ]
+
+[tool.ruff]
+# Lint: o conjunto padrão de regras do ruff, sem select próprio.
+# Lista em https://docs.astral.sh/ruff/default-rules/; muda só quando
+# a versão travada no uv.lock sobe. Python-alvo vem do requires-python.

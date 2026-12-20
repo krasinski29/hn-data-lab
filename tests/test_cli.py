@@ -16,7 +16,9 @@ def test_cli_help_exits_zero_and_prints_usage():
     hn_lab = shutil.which("hn-lab", path=sysconfig.get_path("scripts"))
     assert hn_lab is not None, "the hn-lab command is not installed"
 
-    result = subprocess.run([hn_lab, "--help"], capture_output=True, text=True)
+    result = subprocess.run(
+        [hn_lab, "--help"], check=False, capture_output=True, text=True
+    )
 
     assert result.returncode == 0
     assert result.stdout.startswith("usage: hn-lab")
