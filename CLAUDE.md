@@ -29,7 +29,13 @@ Laboratório pessoal de dados sobre o Hacker News. O objetivo principal é **o A
 - dbt com `dbt-duckdb`
 - Sem orquestrador: a ingestão roda por comando CLI
 
-> Comandos de setup, ingestão e dbt: preencher aqui assim que existirem.
+## Comandos
+
+- `uv sync`: cria o `.venv` e instala o projeto e as dependências de dev.
+- `uv run pytest`: roda os testes.
+- `uv run hn-lab --help`: a CLI. Os comandos de ingestão entram aqui quando existirem.
+
+> Comandos de dbt: preencher aqui assim que existirem.
 
 ## Convenções
 

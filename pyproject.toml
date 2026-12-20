@@ -1,0 +1,22 @@
+[project]
+name = "hn-data-lab"
+version = "0.1.0"
+description = "Personal Hacker News data lab for learning data and analytics engineering"
+readme = "README.md"
+authors = [
+    { name = "krasinski29", email = "49124459+krasinski29@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+hn-lab = "hn_data_lab.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.12,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
