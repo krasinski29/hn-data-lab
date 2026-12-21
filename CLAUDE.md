@@ -52,7 +52,7 @@ Laboratório pessoal de dados sobre o Hacker News. O objetivo principal é **o A
 - **Rode os testes antes de me devolver qualquer tarefa.** Se falhar, corrija. Nunca altere um teste só para fazê-lo passar sem me avisar.
 - **Python (pytest):** cubra a lógica de ingestão (parsing, cursor incremental) e, principalmente, a **idempotência** (rodar duas vezes não duplica). Use respostas da API gravadas em `tests/fixtures/`, sem acesso à rede.
 - **dbt:** `unique` + `not_null` nas chaves, `relationships` entre comentários e stories. Rode com `dbt build`.
-- **CI (GitHub Actions):** pytest + `dbt build` com dados de amostra a cada push.
+- **CI (GitHub Actions):** em cada PR e push para `main`, roda `uv sync --locked`, lint, formatação e pytest (`.github/workflows/ci.yml`). O `dbt build` com dados de amostra entra na KRA-42.
 - **Fora de escopo:** meta de cobertura e testes end-to-end pesados.
 
 ## Fonte: Hacker News API
