@@ -7,7 +7,9 @@ authors = [
     { name = "krasinski29", email = "49124459+krasinski29@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "httpx>=0.29.0",
+]
 
 [project.scripts]
 hn-lab = "hn_data_lab.cli:main"
