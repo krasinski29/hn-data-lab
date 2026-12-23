@@ -35,7 +35,8 @@ Laboratório pessoal de dados sobre o Hacker News. O objetivo principal é **o A
 - `uv run pytest`: roda os testes.
 - `uv run ruff check`: lint, com o conjunto padrão de regras do ruff. Com `--fix`, aplica as correções automáticas seguras.
 - `uv run ruff format`: formata o código, inclusive blocos Python em Markdown. Com `--check`, só confere, sem alterar arquivos.
-- `uv run hn-lab --help`: a CLI. Os comandos de ingestão entram aqui quando existirem.
+- `uv run hn-lab --help`: lista os comandos da CLI.
+- `uv run hn-lab backfill`: coleta em `data/raw/` as 12 threads "Who is hiring?" mais recentes (~2 min). Rodar de novo grava só o que mudou. Sai com 1 se algo falhou; nesse caso, rode de novo. `--threads N` muda a quantidade, e `--raw-dir PASTA` grava em outro lugar (obrigatório em worktree).
 
 > Comandos de dbt: preencher aqui assim que existirem.
 

@@ -20,7 +20,7 @@ Consequências:
 
 - **Hash:** sha256, em hex, de `json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)` em UTF-8. A serialização é contrato: mudá-la faz cada item ganhar uma versão falsa na rodada seguinte. A ordem das chaves não conta; a das listas conta, então reordenar `kids` (o ranking das respostas) gera versão.
 - **Item nulo:** `payload` guarda o texto `null`. Assim `payload_hash = sha256(payload)` vale em toda linha e `payload` nunca é nulo.
-- **Última versão:** é a de maior `fetched_at`, um valor por gravação, em UTC. Um relógio que volte no tempo quebra essa regra.
+- **Última versão:** é a de maior `fetched_at`, um valor por gravação, em UTC. Um relógio que volte no tempo quebra essa regra. `fetched_at` é o instante anterior à primeira requisição do bloco gravado: um item pode ser mais novo do que ele diz, nunca mais velho.
 - **Custo da comparação:** cada gravação lê `id`, `fetched_at` e `payload_hash` de todo o raw, então o custo cresce com ele. Medido em 23/12/2026 com um ano sintético (1,5 milhão de linhas) e um lote de 5 mil itens: ~0,07 s com 365 arquivos e ~0,26 s com 3.650. Reabrir (índice fora do raw, reconstruível a partir dele) se passar de alguns segundos.
 - **Arquivos:** nome `<fetched_at>_<8 hex aleatórios>.parquet`, um por gravação com novidade e nenhum sem novidade. Arquivos pequenos não podem ser juntados depois, porque isso exigiria apagar arquivos: os chamadores devem gravar por rodada ou por bloco grande.
 - **Atomicidade e durabilidade:** o arquivo é gravado como `.<nome>.tmp` na mesma pasta, passa por `fsync` e é renomeado, e depois a pasta passa por `fsync`. Os leitores só procuram `*.parquet`. A atomicidade é por arquivo, não por rodada.
