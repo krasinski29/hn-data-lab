@@ -24,7 +24,8 @@ logs/
 # Raw data (Parquet, ADR-0001): never versioned. The repo is public and
 # raw keeps the text of items deleted after collection. It cannot be
 # re-fetched from the API, so it needs a backup outside git.
-/data/
+# No leading slash: a data/ made by running from a subfolder is ignored too.
+data/
 
 # DuckDB: holds only staging and marts, rebuilt from data/raw/ by dbt.
 *.duckdb
