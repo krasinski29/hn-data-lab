@@ -37,6 +37,8 @@ Laboratório pessoal de dados sobre o Hacker News. O objetivo principal é **o A
 - `uv run ruff format`: formata o código, inclusive blocos Python em Markdown. Com `--check`, só confere, sem alterar arquivos.
 - `uv run hn-lab --help`: lista os comandos da CLI.
 - `uv run hn-lab backfill`: coleta em `data/raw/` as 12 threads "Who is hiring?" mais recentes (~2 min). Rodar de novo grava só o que mudou. Sai com 1 se algo falhou; nesse caso, rode de novo. `--threads N` muda a quantidade, e `--raw-dir PASTA` grava em outro lugar (obrigatório em worktree).
+- `uv run hn-lab daily --init`: só na primeira vez. Marca o início da coleta de stories e sai.
+- `uv run hn-lab daily`: coleta em `data/raw/` as stories criadas desde a última rodada (~5 min por dia acumulado). Sai com 1 se algo falhou; nesse caso, rode de novo. Sai com 2 se `data/raw/cursor.json` sumiu ou está danificado: restaure a cópia, não use `--init`. O registro das rodadas fica em `data/raw/runs.jsonl`. Aceita `--raw-dir`, como o `backfill`.
 
 > Comandos de dbt: preencher aqui assim que existirem.
 
